@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">the 
+  <title>Two-Button Pipeline Test</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.1/p5.min.js"></script>
+</head>
+
+<body style="margin:0">
+
+<!-- creates a button in the top left corner for connecting arduino -->
+<button id="connect" style="position:fixed; top:10px; left:10px">
+  Connect Arduino
+</button> 
+
+<script>
+
+let button1 = 0; //state of button 1 - 0 for off, 1 for on
+let button2 = 0; //state of button 2 - 0 for off, 1 for on
+let glow = 0; // controls how illuminated/ bright the circle is (0 = grey, 1 = green)
+
+function setup() {
+  createCanvas(windowWidth, windowHeight);
+  document.getElementById("connect").onclick = connectArduino; // Runs connectArduino when the Connect Arduino button is clicked
+}
+
+function draw() { // Runs repeatedly to update the animation
+  // Check Arduino buttons or keyboard keys 1 and 2 (if pressed values are 1)
+  const button1Pressed = button1 === 1 || keyIsDown(49); //key49 is key 1
+  const button2Pressed = button2 === 1 || keyIsDown(50); //key50 is key 2
+
+  // Sets the desired brigthness level to 0 by default
+  let target = 0;
+
+  if (button1Pressed && button2Pressed) { // Checks whether both buttons are pressed at the same time
+    target = 1; //if they are light it up!
+  }
+
+  glow = lerp(glow, target, 0.08); //// Moves the current glow 8% closer to the target each frame
+
+  background(15);
+  noStroke(); //// Removes outlines from shapes
+
+  // Outer glow
+  fill(120, 255, 190, 25 * glow); // Sets the outer circle to green with opacity based on glow
+  circle(width / 2, height / 2, 450); //draws the outer circle on the screen with a diamter of 450 pixels
+
+  // Main circle
+  fill(lerpColor(color(70), color(120, 255, 190), glow));
+  circle(width / 2, height / 2, 200); // draws the inner circle with a diameter of 200 pixels (smaller then outer circle)
+
+  // sets status of buttons to off by defualt 
+  let status1 = "off";
+  let status2 = "off";
+
+  if (button1Pressed) {
+    status1 = "on"; //changes status to on if pressed 
+  }
+
+  if (button2Pressed) {
+    status2 = "on"; //changes status to on if pressed 
+  }
+
+  fill(220); // Sets the text color to light grey
+  textAlign(CENTER);
+  textSize(18);
+
+  text("Button 1: " + status1 + "     Button 2: " + status2, width / 2, height - 40); // Displays both button states near the bottom of the window
+}
+
+// Connect to the Arduino and read incoming button values
+async function connectArduino() {
+  const port = await navigator.serial.requestPort();
+  await port.open({ baudRate: 115200 });
+
+  const reader = port.readable.pipeThrough(new TextDecoderStream()).getReader();
+
+  let buffer = "";
+
+  while (true) {
+    const result = await reader.read();
+
+    if (result.done) {
+      break;
+    }
+
+    buffer += result.value;
+
+    // Separate complete lines and save any unfinished data
+    const lines = buffer.split("\n");
+    buffer = lines.pop();
+
+    for (const line of lines) {
+      const parts = line.trim().split(",");
+
+      if (parts.length >= 2) {
+        button1 = Number(parts[0]);
+        button2 = Number(parts[1]);
+      }
+    }
+  }
+}
+
+function windowResized() {
+  resizeCanvas(windowWidth, windowHeight);
+}
+
+</script>
+</body>
+</html>

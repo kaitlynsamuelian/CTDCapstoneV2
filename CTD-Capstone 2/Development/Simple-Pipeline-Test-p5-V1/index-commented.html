@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!-- ▸ Tells the browser this is a modern web page -->
+<!-- Commented study copy of index.html. Code unchanged. Code and comments written with help from Claude (Anthropic). -->
+<!-- ▸ Start of the page; its language is English -->
+<html lang="en">
+<!-- ▸ Start of the setup section, which is not drawn on screen -->
+<head>
+<!-- ▸ Use the standard text encoding so characters display correctly -->
+<meta charset="utf-8">
+<!-- ▸ Name shown on the browser tab -->
+<title>Two-Button Pipeline Test</title>
+<!-- ▸ Load the p5.js drawing library from the internet -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.1/p5.min.js"></script>
+<!-- ▸ End of the setup section -->
+</head>
+<!-- ▸ Start of the visible page, with no border space around it -->
+<body style="margin:0">
+<!-- ▸ A button, fixed in the top left, for connecting the Arduino -->
+<button id="connect" style="position:fixed; top:10px; left:10px">Connect Arduino</button>
+<!-- ▸ Start of our own JavaScript program -->
+<script>
+
+// ▸ State of button 1
+let button1 = 0;   // from the Arduino: 1 = pressed
+// ▸ State of button 2
+let button2 = 0;
+// ▸ How lit the circle currently is
+let glow = 0;      // 0 = dark, 1 = fully lit
+
+// ▸ p5 runs this once at the start
+function setup() {
+  // ▸ Make a drawing area that fills the window
+  createCanvas(windowWidth, windowHeight);
+  // ▸ When the button is clicked, run connectArduino
+  document.getElementById('connect').onclick = connectArduino;
+// ▸ End of the function
+}
+
+// ▸ p5 runs this over and over, about 60 times a second
+function draw() {
+  // Keys 1 and 2 stand in for the buttons when testing without the Arduino
+  // ▸ Button 1 counts as on if the Arduino says so or the 1 key is held (key code 49)
+  const a = button1 === 1 || keyIsDown(49);
+  // ▸ Button 2 counts as on if the Arduino says so or the 2 key is held (key code 50)
+  const b = button2 === 1 || keyIsDown(50);
+
+  // ▸ The goal is 1 only when both are on, otherwise 0
+  const target = (a && b) ? 1 : 0;
+  // ▸ Move glow 8 percent of the way to the goal each frame, which fades it
+  glow = lerp(glow, target, 0.08);            // fade smoothly toward the target
+
+  // ▸ Clear the screen to near black
+  background(15);
+  // ▸ Draw shapes without outlines
+  noStroke();
+
+  // soft halo
+  // ▸ Faint green for the halo; the last number is its opacity, which grows with glow
+  fill(120, 255, 190, 25 * glow);
+  // ▸ Draw the large halo in the centre
+  circle(width / 2, height / 2, 450);
+
+  // main circle: grey to green
+  // ▸ Blend from grey to green according to glow
+  fill(lerpColor(color(70), color(120, 255, 190), glow));
+  // ▸ Draw the main circle in the centre
+  circle(width / 2, height / 2, 200);
+
+  // ▸ Light grey for the text
+  fill(220);
+  // ▸ Centre the text
+  textAlign(CENTER);
+  // ▸ Set the text size
+  textSize(18);
+  // ▸ Write whether each button is on or off
+  text('Button 1: ' + (a ? 'on' : 'off') + '     Button 2: ' + (b ? 'on' : 'off'),
+       // ▸ Position of that text: centred, near the bottom
+       width / 2, height - 40);
+// ▸ End of the function
+}
+
+// Open the USB port and read one line at a time, like "1,0"
+// ▸ Connects to the Arduino; async lets it wait without freezing the animation
+async function connectArduino() {
+  // ▸ Ask the user to choose the USB port
+  const port = await navigator.serial.requestPort();
+  // ▸ Open the port at the Arduino's speed
+  await port.open({ baudRate: 115200 });      // must match Serial.begin() on the Arduino
+  // ▸ Set up a reader that turns incoming bytes into text
+  const reader = port.readable.pipeThrough(new TextDecoderStream()).getReader();
+
+  // ▸ Holds text until a full line has arrived
+  let buffer = '';
+  // ▸ Keep reading as long as the connection lasts
+  while (true) {
+    // ▸ Wait for the next piece of text
+    const { value, done } = await reader.read();
+    // ▸ Stop if the connection closes
+    if (done) break;
+    // ▸ Add the new text to what is waiting
+    buffer += value;
+    // ▸ Cut the waiting text at each line break
+    const lines = buffer.split('\n');
+    // ▸ Take the last, unfinished piece back to wait for more
+    buffer = lines.pop();                     // keep the unfinished line for next time
+    // ▸ Go through each complete line
+    for (const line of lines) {
+      // ▸ Trim spaces and split the line at commas
+      const parts = line.trim().split(',');
+      // ▸ Only use lines with at least two values
+      if (parts.length >= 2) {
+        // ▸ Store the first value as button 1
+        button1 = Number(parts[0]);
+        // ▸ Store the second value as button 2
+        button2 = Number(parts[1]);
+      // ▸ End of the if
+      }
+    // ▸ End of the line loop
+    }
+  // ▸ End of the reading loop
+  }
+// ▸ End of the function
+}
+
+// ▸ p5 runs this when the window changes size
+function windowResized() {
+  // ▸ Resize the drawing area to match
+  resizeCanvas(windowWidth, windowHeight);
+// ▸ End of the function
+}
+<!-- ▸ End of our program -->
+</script>
+<!-- ▸ End of the visible page -->
+</body>
+<!-- ▸ End of the page -->
+</html>

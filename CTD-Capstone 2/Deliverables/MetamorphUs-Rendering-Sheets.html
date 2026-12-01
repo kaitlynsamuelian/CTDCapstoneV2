@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetamorphUs Rendering Sheets</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500&display=swap">
+<style>
+  /* Layout idea: five printable landscape drawing sheets, each a set of panels with faint guides and caption lines, finished with an architect-style title block. Single light theme by choice: it is meant for paper. */
+  :root {
+    --desk: #E6E8EC;
+    --paper: #FFFFFF;
+    --ink: #1D2230;
+    --soft: #5B6273;
+    --guide: #C9CFDA;
+    --accent: #3E6FA8;
+    --display: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+    --body: 'Barlow', Arial, sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--desk); color: var(--ink); font-family: var(--body); }
+  .intro { max-width: 11in; margin: 24px auto 0; padding: 0 16px; display: flex; flex-direction: column; gap: 6px; }
+  .intro h1 { font-family: var(--display); font-weight: 700; font-size: 34px; letter-spacing: 0.5px; margin: 0; text-wrap: balance; }
+  .intro p { margin: 0; color: var(--soft); max-width: 70ch; line-height: 1.5; }
+  .intro button { align-self: flex-start; font-family: var(--display); font-size: 18px; font-weight: 600; letter-spacing: 1px; padding: 8px 18px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); border-radius: 6px; cursor: pointer; margin-top: 6px; }
+  .intro button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .sheet { width: 11in; height: 8.5in; margin: 24px auto; background: var(--paper); padding: 0.4in; display: flex; flex-direction: column; gap: 0.16in; box-shadow: 0 2px 10px rgba(29,34,48,0.18); overflow: hidden; }
+  .sheet-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--ink); padding-bottom: 4px; }
+  .sheet-head h2 { font-family: var(--display); font-weight: 700; font-size: 24px; letter-spacing: 0.5px; margin: 0; }
+  .sheet-head .sub { font-size: 12px; color: var(--soft); }
+
+  .panels { flex: 1; display: grid; gap: 0.16in; min-height: 0; }
+  .panel { display: flex; flex-direction: column; gap: 4px; min-height: 0; }
+  .ptitle { display: flex; gap: 8px; align-items: baseline; }
+  .pnum { font-family: var(--display); font-weight: 700; font-size: 14px; color: var(--paper); background: var(--ink); padding: 0 6px; border-radius: 3px; }
+  .pname { font-family: var(--display); font-weight: 600; font-size: 16px; letter-spacing: 0.5px; }
+  .prompt { font-size: 10.5px; color: var(--soft); }
+  .box { flex: 1; border: 1.5px solid var(--ink); min-height: 0; position: relative; }
+  .box svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .caption { display: flex; flex-direction: column; gap: 0.17in; padding-top: 0.12in; }
+  .caption span { border-bottom: 1px solid var(--guide); height: 0; }
+  .caption.one span:nth-child(2) { display: none; }
+  .clabel { font-size: 9px; letter-spacing: 1px; color: var(--soft); text-transform: uppercase; margin-bottom: -0.1in; }
+
+  .titleblock { display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr 0.8fr; border: 1.5px solid var(--ink); font-size: 10px; }
+  .titleblock div { padding: 3px 8px; border-left: 1px solid var(--ink); display: flex; flex-direction: column; gap: 1px; }
+  .titleblock div:first-child { border-left: none; }
+  .titleblock b { font-family: var(--display); font-size: 13px; font-weight: 600; letter-spacing: 0.5px; }
+  .titleblock .k { font-size: 8px; letter-spacing: 1px; text-transform: uppercase; color: var(--soft); }
+
+  svg text { font-family: var(--body); fill: var(--soft); }
+  .g { stroke: var(--guide); stroke-width: 0.6; fill: none; }
+  .gd { stroke: var(--guide); stroke-width: 0.8; fill: none; stroke-dasharray: 3 3; }
+
+  @media print {
+    @page { size: 11in 8.5in; margin: 0; }
+    html, body { background: var(--paper); }
+    .intro { display: none; }
+    .sheet { margin: 0; box-shadow: none; page-break-after: always; break-after: page; }
+  }
+  @media (max-width: 1100px) { .sheet { transform-origin: top left; } }
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <h1>MetamorphUs rendering sheets</h1>
+  <p>Five landscape sheets to print on letter paper and draw on by hand. Each panel shows one part of the same experience, with faint guides and two lines for a caption. Scaled panels say their scale; print at 100% (no “fit to page”) to keep it true.</p>
+  <button type="button" onclick="window.print()">Print the sheets</button>
+</div>
+
+<!-- SHEET 1 · HERO VIEW -->
+<section class="sheet" aria-label="Sheet 1: hero view">
+  <div class="sheet-head"><h2>1 · The installation in the space</h2><span class="sub">Hero view: what a visitor sees walking up</span></div>
+  <div class="panels" style="grid-template-columns: 1fr;">
+    <div class="panel">
+      <div class="ptitle"><span class="pnum">1A</span><span class="pname">Hero view, three-quarter angle</span><span class="prompt">Draw the screen or projection, 4 to 5 controllers in front, and a few people using them. Show the world mid-bloom.</span></div>
+      <div class="box">
+        <svg viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+          <line class="gd" x1="0" y1="230" x2="1000" y2="230"/>
+          <text x="8" y="222" font-size="13">Eye level (about 66 in, an average adult)</text>
+          <circle cx="620" cy="230" r="3" fill="#C9CFDA"/>
+          <text x="630" y="248" font-size="12">vanishing point</text>
+          <line class="g" x1="620" y1="230" x2="0" y2="0"/>
+          <line class="g" x1="620" y1="230" x2="0" y2="560"/>
+          <line class="g" x1="620" y1="230" x2="1000" y2="0"/>
+          <line class="g" x1="620" y1="230" x2="1000" y2="560"/>
+          <line class="g" x1="620" y1="230" x2="300" y2="560"/>
+          <line class="g" x1="620" y1="230" x2="0" y2="400"/>
+        </svg>
+      </div>
+      <div class="caption"><div class="clabel">Caption</div><span></span><span></span></div>
+    </div>
+  </div>
+  <div class="titleblock">
+    <div><span class="k">Project</span><b>MetamorphUs</b></div>
+    <div><span class="k">Sheet</span><b>Hero view</b></div>
+    <div><span class="k">Scale</span><b>Not to scale</b></div>
+    <div><span class="k">Drawn by</span><b>&nbsp;</b></div>
+    <div><span class="k">No.</span><b>1 of 5</b></div>
+  </div>
+</section>
+
+<!-- SHEET 2 · ELEVATION + PLAN -->
+<section class="sheet" aria-label="Sheet 2: front elevation and floor plan">
+  <div class="sheet-head"><h2>2 · Size and layout</h2><span class="sub">Front elevation and top-down floor plan, drawn to scale</span></div>
+  <div class="panels" style="grid-template-columns: 6.5in 1fr;">
+    <div class="panel">
+      <div class="ptitle"><span class="pnum">2A</span><span class="pname">Front elevation · 1 in = 2 ft</span><span class="prompt">Pick TV or projection (dashed outlines), then draw the controllers and a person.</span></div>
+      <div class="box">
+        <svg viewBox="0 0 156 104" aria-hidden="true">
+          <g class="g">
+            <line x1="0" y1="10" x2="156" y2="10"/><line x1="0" y1="22" x2="156" y2="22"/><line x1="0" y1="34" x2="156" y2="34"/><line x1="0" y1="46" x2="156" y2="46"/><line x1="0" y1="58" x2="156" y2="58"/><line x1="0" y1="70" x2="156" y2="70"/><line x1="0" y1="82" x2="156" y2="82"/><line x1="0" y1="94" x2="156" y2="94"/>
+            <line x1="12" y1="0" x2="12" y2="104"/><line x1="24" y1="0" x2="24" y2="104"/><line x1="36" y1="0" x2="36" y2="104"/><line x1="48" y1="0" x2="48" y2="104"/><line x1="60" y1="0" x2="60" y2="104"/><line x1="72" y1="0" x2="72" y2="104"/><line x1="84" y1="0" x2="84" y2="104"/><line x1="96" y1="0" x2="96" y2="104"/><line x1="108" y1="0" x2="108" y2="104"/><line x1="120" y1="0" x2="120" y2="104"/><line x1="132" y1="0" x2="132" y2="104"/><line x1="144" y1="0" x2="144" y2="104"/>
+          </g>
+          <line x1="0" y1="100" x2="156" y2="100" stroke="#1D2230" stroke-width="0.6"/>
+          <text x="2" y="103.2" font-size="2.6">floor</text>
+          <rect class="gd" x="30" y="11" width="105" height="59" stroke-width="0.5"/>
+          <text x="31" y="9.5" font-size="2.6">Option B: projection, about 105 × 59 in, bottom 30 in up</text>
+          <rect class="gd" x="50" y="25" width="65" height="37" stroke-width="0.5"/>
+          <text x="51" y="66" font-size="2.6">Option A: 75 in TV, about 65 × 37 in, bottom 38 in up</text>
+          <line x1="8" y1="100" x2="8" y2="34" stroke="#C9CFDA" stroke-width="0.6"/>
+          <line x1="6" y1="34" x2="10" y2="34" stroke="#C9CFDA" stroke-width="0.6"/>
+          <text x="2" y="31.5" font-size="2.6">66 in person</text>
+          <text x="125" y="98" font-size="2.6">grid: 1 square = 1 ft</text>
+        </svg>
+      </div>
+      <div class="caption"><div class="clabel">Caption</div><span></span><span></span></div>
+    </div>
+    <div class="panel">
+      <div class="ptitle"><span class="pnum">2B</span><span class="pname">Floor plan · 1 square = 1 ft</span></div>
+      <div class="prompt">Draw where each controller and person stands, the spacing between them, and where onlookers gather.</div>
+      <div class="box">
+        <svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <g class="g">
+            <line x1="0" y1="10" x2="120" y2="10"/><line x1="0" y1="20" x2="120" y2="20"/><line x1="0" y1="30" x2="120" y2="30"/><line x1="0" y1="40" x2="120" y2="40"/><line x1="0" y1="50" x2="120" y2="50"/><line x1="0" y1="60" x2="120" y2="60"/><line x1="0" y1="70" x2="120" y2="70"/><line x1="0" y1="80" x2="120" y2="80"/><line x1="0" y1="90" x2="120" y2="90"/><line x1="0" y1="100" x2="120" y2="100"/><line x1="0" y1="110" x2="120" y2="110"/><line x1="0" y1="120" x2="120" y2="120"/><line x1="0" y1="130" x2="120" y2="130"/><line x1="0" y1="140" x2="120" y2="140"/>
+            <line x1="10" y1="0" x2="10" y2="150"/><line x1="20" y1="0" x2="20" y2="150"/><line x1="30" y1="0" x2="30" y2="150"/><line x1="40" y1="0" x2="40" y2="150"/><line x1="50" y1="0" x2="50" y2="150"/><line x1="60" y1="0" x2="60" y2="150"/><line x1="70" y1="0" x2="70" y2="150"/><line x1="80" y1="0" x2="80" y2="150"/><line x1="90" y1="0" x2="90" y2="150"/><line x1="100" y1="0" x2="100" y2="150"/><line x1="110" y1="0" x2="110" y2="150"/>
+          </g>
+          <line x1="0" y1="4" x2="120" y2="4" stroke="#1D2230" stroke-width="1.2"/>
+          <text x="2" y="9" font-size="3.4">screen wall</text>
+          <text x="2" y="147" font-size="3.4">front of space (where visitors arrive)</text>
+        </svg>
+      </div>
+      <div class="caption one"><div class="clabel">Footprint and spacing</div><span></span><span></span></div>
+    </div>
+  </div>
+  <div class="titleblock">
+    <div><span class="k">Project</span><b>MetamorphUs</b></div>
+    <div><span class="k">Sheet</span><b>Elevation and plan</b></div>
+    <div><span class="k">Scale</span><b>2A: 1 in = 2 ft</b></div>
+    <div><span class="k">Drawn by</span><b>&nbsp;</b></div>
+    <div><span class="k">No.</span><b>2 of 5</b></div>
+  </div>
+</section>
+
+<!-- SHEET 3 · STORYBOARD -->
+<section class="sheet" aria-label="Sheet 3: storyboard of one visit">
+  <div class="sheet-head"><h2>3 · One visit, start to finish</h2><span class="sub">Storyboard: draw the people and the screen in each moment</span></div>
+  <div class="panels" style="grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr;">
+    <div class="panel"><div class="ptitle"><span class="pnum">3A</span><span class="pname">The world waits</span></div><div class="prompt">A grey, dying world; empty controllers; someone notices.</div><div class="box"></div><div class="caption one"><span></span><span></span></div></div>
+    <div class="panel"><div class="ptitle"><span class="pnum">3B</span><span class="pname">Strangers pick controllers</span></div><div class="prompt">Each person takes one element.</div><div class="box"></div><div class="caption one"><span></span><span></span></div></div>
+    <div class="panel"><div class="ptitle"><span class="pnum">3C</span><span class="pname">Out of balance</span></div><div class="prompt">Too much sun or water; the world and controller lights react.</div><div class="box"></div><div class="caption one"><span></span><span></span></div></div>
+    <div class="panel"><div class="ptitle"><span class="pnum">3D</span><span class="pname">A surprise event</span></div><div class="prompt">A drought or storm; the group adjusts together.</div><div class="box"></div><div class="caption one"><span></span><span></span></div></div>
+    <div class="panel"><div class="ptitle"><span class="pnum">3E</span><span class="pname">Holding the balance</span></div><div class="prompt">Everything in the sweet spot; the forest glows.</div><div class="box"></div><div class="caption one"><span></span><span></span></div></div>
+    <div class="panel"><div class="ptitle"><span class="pnum">3F</span><span class="pname">The butterfly, then reset</span></div><div class="prompt">Petals gather into a butterfly; then the world fades for the next group.</div><div class="box"></div><div class="caption one"><span></span><span></span></div></div>
+  </div>
+  <div class="titleblock">
+    <div><span class="k">Project</span><b>MetamorphUs</b></div>
+    <div><span class="k">Sheet</span><b>Storyboard</b></div>
+    <div><span class="k">Scale</span><b>Not to scale</b></div>
+    <div><span class="k">Drawn by</span><b>&nbsp;</b></div>
+    <div><span class="k">No.</span><b>3 of 5</b></div>
+  </div>
+</section>
+
+<!-- SHEET 4 · CONTROLLERS -->
+<section class="sheet" aria-label="Sheet 4: controller close-ups">
+  <div class="sheet-head"><h2>4 · The controllers</h2><span class="sub">One close-up per element: its form, how you use it, and where the sweet spot shows</span></div>
+  <div class="panels" style="grid-template-columns: repeat(5, 1fr); grid-template-rows: 1fr;">
+    <div class="panel"><div class="ptitle"><span class="pnum">4A</span><span class="pname">Sunlight</span></div><div class="prompt">e.g. a crank</div><div class="box"></div><div class="caption"><div class="clabel">Action · sensor</div><span></span><span></span></div></div>
+    <div class="panel"><div class="ptitle"><span class="pnum">4B</span><span class="pname">Water</span></div><div class="prompt">e.g. a pump lever</div><div class="box"></div><div class="caption"><div class="clabel">Action · sensor</div><span></span><span></span></div></div>
+    <div class="panel"><div class="ptitle"><span class="pnum">4C</span><span class="pname">Wind</span></div><div class="prompt">e.g. a bellows</div><div class="box"></div><div class="caption"><div class="clabel">Action · sensor</div><span></span><span></span></div></div>
+    <div class="panel"><div class="ptitle"><span class="pnum">4D</span><span class="pname">Heat</span></div><div class="prompt">e.g. a warm stone</div><div class="box"></div><div class="caption"><div class="clabel">Action · sensor</div><span></span><span></span></div></div>
+    <div class="panel"><div class="ptitle"><span class="pnum">4E</span><span class="pname">Nutrients</span></div><div class="prompt">e.g. seed tokens</div><div class="box"></div><div class="caption"><div class="clabel">Action · sensor</div><span></span><span></span></div></div>
+  </div>
+  <div class="titleblock">
+    <div><span class="k">Project</span><b>MetamorphUs</b></div>
+    <div><span class="k">Sheet</span><b>Controllers</b></div>
+    <div><span class="k">Scale</span><b>Not to scale</b></div>
+    <div><span class="k">Drawn by</span><b>&nbsp;</b></div>
+    <div><span class="k">No.</span><b>4 of 5</b></div>
+  </div>
+</section>
+
+<!-- SHEET 5 · SCREEN STATES + SYSTEM -->
+<section class="sheet" aria-label="Sheet 5: screen states and system diagram">
+  <div class="sheet-head"><h2>5 · The world and the system</h2><span class="sub">What the screen shows, and how a turn of a controller reaches it</span></div>
+  <div class="panels" style="grid-template-columns: repeat(3, 1fr); grid-template-rows: 1.15fr 1fr;">
+    <div class="panel"><div class="ptitle"><span class="pnum">5A</span><span class="pname">Screen: barren</span></div><div class="box"></div><div class="caption one"><span></span><span></span></div></div>
+    <div class="panel"><div class="ptitle"><span class="pnum">5B</span><span class="pname">Screen: balanced and glowing</span></div><div class="box"></div><div class="caption one"><span></span><span></span></div></div>
+    <div class="panel"><div class="ptitle"><span class="pnum">5C</span><span class="pname">Screen: the butterfly</span></div><div class="box"></div><div class="caption one"><span></span><span></span></div></div>
+    <div class="panel" style="grid-column: 1 / -1;">
+      <div class="ptitle"><span class="pnum">5D</span><span class="pname">System diagram</span><span class="prompt">Sketch each part in its box and draw the arrows: controller → board → computer → screen, and the lights back to each controller.</span></div>
+      <div class="box">
+        <svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+          <rect class="gd" x="20" y="30" width="200" height="140"/><text x="28" y="48" font-size="13">Controllers + sensors</text>
+          <rect class="gd" x="275" y="30" width="200" height="140"/><text x="283" y="48" font-size="13">Board (Arduino)</text>
+          <rect class="gd" x="530" y="30" width="200" height="140"/><text x="538" y="48" font-size="13">Computer + software</text>
+          <rect class="gd" x="785" y="30" width="195" height="140"/><text x="793" y="48" font-size="13">Screen, light, sound</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="titleblock">
+    <div><span class="k">Project</span><b>MetamorphUs</b></div>
+    <div><span class="k">Sheet</span><b>Screen states and system</b></div>
+    <div><span class="k">Scale</span><b>Not to scale</b></div>
+    <div><span class="k">Drawn by</span><b>&nbsp;</b></div>
+    <div><span class="k">No.</span><b>5 of 5</b></div>
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Two-Button Pipeline Test</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.1/p5.min.js"></script>
+</head>
+<body style="margin:0">
+<button id="connect" style="position:fixed; top:10px; left:10px">Connect Arduino</button>
+<script>
+
+let button1 = 0;   // from the Arduino: 1 = pressed
+let button2 = 0;
+let glow = 0;      // 0 = dark, 1 = fully lit
+
+function setup() {
+  createCanvas(windowWidth, windowHeight);
+  document.getElementById('connect').onclick = connectArduino;
+}
+
+function draw() {
+  // Keys 1 and 2 stand in for the buttons when testing without the Arduino
+  const a = button1 === 1 || keyIsDown(49);
+  const b = button2 === 1 || keyIsDown(50);
+
+  const target = (a && b) ? 1 : 0;
+  glow = lerp(glow, target, 0.08);            // fade smoothly toward the target
+
+  background(15);
+  noStroke();
+
+  // soft halo
+  fill(120, 255, 190, 25 * glow);
+  circle(width / 2, height / 2, 450);
+
+  // main circle: grey to green
+  fill(lerpColor(color(70), color(120, 255, 190), glow));
+  circle(width / 2, height / 2, 200);
+
+  fill(220);
+  textAlign(CENTER);
+  textSize(18);
+  text('Button 1: ' + (a ? 'on' : 'off') + '     Button 2: ' + (b ? 'on' : 'off'),
+       width / 2, height - 40);
+}
+
+// Open the USB port and read one line at a time, like "1,0"
+async function connectArduino() {
+  const port = await navigator.serial.requestPort();
+  await port.open({ baudRate: 115200 });      // must match Serial.begin() on the Arduino
+  const reader = port.readable.pipeThrough(new TextDecoderStream()).getReader();
+
+  let buffer = '';
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += value;
+    const lines = buffer.split('\n');
+    buffer = lines.pop();                     // keep the unfinished line for next time
+    for (const line of lines) {
+      const parts = line.trim().split(',');
+      if (parts.length >= 2) {
+        button1 = Number(parts[0]);
+        button2 = Number(parts[1]);
+      }
+    }
+  }
+}
+
+function windowResized() {
+  resizeCanvas(windowWidth, windowHeight);
+}
+</script>
+</body>
+</html>
